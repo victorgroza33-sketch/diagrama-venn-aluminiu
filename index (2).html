@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagrama Venn – Compușii aluminiului</title>
+<style>
+:root{--ink:#172033;--muted:#596579;--line:#d8deea;--panel:#f4f7fb;--accent:#1769aa}
+*{box-sizing:border-box}body{margin:0;background:#eef3f9;color:var(--ink);font-family:Arial,sans-serif}
+main{max-width:1100px;margin:auto;padding:22px}
+header{background:linear-gradient(120deg,#092d57,#1769aa);color:white;border-radius:18px;padding:22px;margin-bottom:16px}
+h1{margin:0 0 8px;font-size:clamp(24px,4vw,36px)}header p{margin:0;opacity:.9}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 3px 12px #16385c0d}
+h2{font-size:19px;margin:0 0 12px}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin:8px 0 14px}
+.board{position:relative;height:500px;max-width:850px;margin:auto;overflow:hidden;background:#fbfcff;border:1px solid var(--line);border-radius:14px}
+.circle{position:absolute;width:53%;height:67%;border:4px solid;border-radius:50%;pointer-events:none}
+.ca{left:4%;top:8%;border-color:#e49a30;background:#e49a3010}
+.cb{right:4%;top:8%;border-color:#3188d1;background:#3188d110}
+.cc{left:23.5%;top:29%;border-color:#9864cb;background:#9864cb10}
+.clabel{position:absolute;z-index:2;padding:7px 10px;border-radius:9px;background:white;border:1px solid var(--line);font-weight:bold;font-size:15px;pointer-events:none}
+.la{left:5%;top:2%;color:#a96308}.lb{right:5%;top:2%;color:#1769aa}.lc{left:39%;bottom:2%;color:#7844ac}
+.zone{position:absolute;z-index:3;min-height:80px;width:29%;padding:6px;border:2px dashed #8995a8;border-radius:12px;background:#ffffffdc;display:flex;flex-direction:column;gap:5px}
+.zone.over{border-color:#1769aa;background:#e8f3ff}
+.za{left:1%;top:37%}.zb{right:1%;top:37%}.zc{left:35.5%;bottom:0;width:29%}
+.zcommon{left:37%;top:39%;width:26%;min-height:100px;border-color:#1769aa;background:#f1f7ff}
+.ztitle{text-align:center;font-size:12px;font-weight:bold;color:#1769aa;margin-bottom:2px}
+.chip{background:#fff;border:1px solid #cbd4e2;border-radius:9px;padding:9px 10px;font-size:14px;line-height:1.25;font-weight:600;cursor:grab;box-shadow:0 1px 3px #00000010;touch-action:manipulation}
+.chip.selected{outline:3px solid #1769aa;background:#e8f3ff}.chip.good{border:2px solid #16834a;background:#edfff4}.chip.bad{border:2px solid #c83d3d;background:#fff0f0}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:65px;padding:10px;border:1px dashed #aab5c5;border-radius:12px;background:#f8faff}
+button{border:0;border-radius:10px;padding:12px 18px;font-weight:bold;font-size:15px;cursor:pointer}
+.primary{background:#1769aa;color:white}.secondary{background:#e8edf5;color:#172033}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.status{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;background:#f3f6fa;padding:13px;border-radius:12px;margin-top:12px}
+.small{font-size:13px;color:var(--muted)}#feedback{padding:12px;border-radius:10px;background:#f3f6fa;margin-top:12px;display:none}
+@media(max-width:650px){main{padding:10px}.board{height:430px}.zone{width:31%;min-height:65px;padding:3px}.za{left:0}.zb{right:0}.zc{left:34.5%;width:31%}.zcommon{left:35%;width:30%;top:40%;min-height:85px}.chip{font-size:11px;padding:5px}.clabel{font-size:12px;padding:5px}.circle{height:65%}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Diagrama Venn – Compușii aluminiului</h1><p>Chimie · Clasa a IX-a · Exercițiu interactiv de consolidare</p></header>
+<section class="panel">
+<h2>1. Repartizează afirmațiile în diagrama Venn</h2>
+<div class="legend"><span>🟠 Al₂O₃ – oxid de aluminiu</span><span>🔵 Al(OH)₃ – hidroxid de aluminiu</span><span>🟣 Al₂(SO₄)₃ – sulfat de aluminiu</span><span>⭐ Centru – asemănări</span></div>
+<div class="board" id="board">
+<div class="circle ca"></div><div class="circle cb"></div><div class="circle cc"></div>
+<div class="clabel la">Al₂O₃</div><div class="clabel lb">Al(OH)₃</div><div class="clabel lc">Al₂(SO₄)₃</div>
+<div class="zone za" data-zone="a" aria-label="Deosebiri Al2O3"></div>
+<div class="zone zb" data-zone="b" aria-label="Deosebiri AlOH3"></div>
+<div class="zone zc" data-zone="c" aria-label="Deosebiri sulfat"></div>
+<div class="zone zcommon" data-zone="common" aria-label="Asemănări comune"><div class="ztitle">ASEMĂNĂRI</div></div>
+</div>
+<p class="small">Calculator: trage afirmația cu mouse-ul. Telefon/tabletă: atinge afirmația, apoi atinge zona dorită.</p>
+</section>
+<section class="panel">
+<h2>2. Afirmații de repartizat</h2><div class="pool" id="pool"></div>
+<div class="actions"><button class="primary" id="check">Verifică răspunsurile</button><button class="secondary" id="reset">Reîncepe exercițiul</button></div>
+<div id="feedback" aria-live="polite"></div>
+<div class="status"><div><div class="small">Punctaj</div><strong id="score" style="font-size:25px">— / 12</strong></div><div><div class="small">Afirmații plasate</div><strong id="progress" style="font-size:25px">0 / 12</strong></div></div>
+</section>
+</main>
+<script>
+(()=>{
+const items=[
+{id:1,z:'a',t:'Este insolubil în apă.'},
+{id:2,z:'a',t:'Are punct de topire foarte ridicat.'},
+{id:3,z:'a',t:'Este utilizat ca abraziv (corindon) și material refractar.'},
+{id:4,z:'b',t:'Este un hidroxid amfoter: reacționează cu acizi și baze.'},
+{id:5,z:'b',t:'Se prezintă sub formă de precipitat alb, gelatinos.'},
+{id:6,z:'b',t:'Este utilizat în medicină ca antiacid.'},
+{id:7,z:'c',t:'Este foarte solubil în apă.'},
+{id:8,z:'c',t:'Formează soluții apoase cu caracter acid.'},
+{id:9,z:'c',t:'Este utilizat la tratarea și limpezirea apei.'},
+{id:10,z:'common',t:'Conține elementul chimic aluminiu (Al).'},
+{id:11,z:'common',t:'Este un compus anorganic.'},
+{id:12,z:'common',t:'Este solid la temperatura camerei.'}
+];
+const board=document.getElementById('board'),pool=document.getElementById('pool'),zones=[...board.querySelectorAll('.zone')];
+let placed={},selected=null,checked=false;
+function makeChip(item){
+ const el=document.createElement('div');el.className='chip';el.textContent=item.t;el.draggable=true;el.dataset.id=item.id;el.tabIndex=0;
+ el.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',item.id);});
+ el.addEventListener('click',()=>{selected=item.id;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('selected',+c.dataset.id===selected));});
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selected=item.id;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('selected',+c.dataset.id===selected));}});
+ return el;
+}
+function render(){
+ pool.innerHTML='';
+ zones.forEach(zone=>{
+  const name=zone.dataset.zone;
+  zone.querySelectorAll('.chip').forEach(c=>c.remove());
+  items.filter(i=>placed[i.id]===name).forEach(i=>{let c=makeChip(i);c.draggable=false;if(checked)c.classList.add(i.z===name?'good':'bad');zone.append(c);});
+ });
+ items.filter(i=>!placed[i.id]).forEach(i=>pool.append(makeChip(i)));
+ document.getElementById('progress').textContent=Object.keys(placed).length+' / 12';
+ document.getElementById('score').textContent=checked?items.filter(i=>placed[i.id]===i.z).length+' / 12':'— / 12';
+}
+zones.forEach(zone=>{
+ zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('over')});
+ zone.addEventListener('dragleave',()=>zone.classList.remove('over'));
+ zone.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('over');let id=+e.dataTransfer.getData('text/plain');if(items.some(i=>i.id===id)){placed[id]=zone.dataset.zone;checked=false;hideFeedback();render();}});
+ zone.addEventListener('click',()=>{if(selected!==null){placed[selected]=zone.dataset.zone;selected=null;checked=false;hideFeedback();render();}});
+});
+function hideFeedback(){document.getElementById('feedback').style.display='none'}
+document.getElementById('check').addEventListener('click',()=>{
+ const f=document.getElementById('feedback');f.style.display='block';
+ if(Object.keys(placed).length!==12){f.textContent='Mai ai '+(12-Object.keys(placed).length)+' afirmații de repartizat. Completează diagrama înainte de verificare.';return}
+ checked=true;render();let n=items.filter(i=>placed[i.id]===i.z).length;
+ f.textContent=n===12?'Excelent! Toate cele 12 răspunsuri sunt corecte!':`Ai obținut ${n} din 12 puncte. Răspunsurile corecte sunt marcate cu verde, iar cele care trebuie revizuite cu roșu.`;
+});
+document.getElementById('reset').addEventListener('click',()=>{placed={};selected=null;checked=false;hideFeedback();render()});
+render();
+})();
+</script>
+</body></html>
