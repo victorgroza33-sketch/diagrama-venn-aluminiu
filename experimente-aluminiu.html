@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aplicație – Cele 3 experimente cu aluminiu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:18px;background:#f2f5fa;color:#172033;font-family:Arial,sans-serif}
+main{max-width:1100px;margin:auto}header{background:#173b68;color:#fff;padding:23px;border-radius:16px;margin-bottom:16px}
+h1{font-size:25px;margin:0 0 8px}header p{margin:0;color:#e5edf7;line-height:1.45}
+.card{background:white;border:1px solid #dbe3ed;border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 3px 12px #1720330a}
+h2{font-size:20px;color:#173b68;margin:0 0 8px}.desc,.note{color:#58677c;font-size:14px;line-height:1.45}
+.rowtitle{font-weight:bold;margin:15px 0 7px}.fields{display:grid;grid-template-columns:repeat(4,minmax(90px,1fr));gap:10px;margin:10px 0 16px}
+.fields.three{grid-template-columns:repeat(3,minmax(90px,1fr))}
+label{display:block;font-size:13px;color:#58677c;margin-bottom:5px}input,select{width:100%;padding:10px;border:1px solid #b8c7d9;border-radius:8px;font-size:16px;background:#fff}
+canvas{width:100%;height:340px;display:block;border:1px solid #e1e7ef;border-radius:9px;margin-top:12px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:12px 0}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}button{padding:11px 16px;border:0;border-radius:8px;background:#173b68;color:#fff;font-size:14px;cursor:pointer}button.light{background:#e5edf7;color:#173b68}
+.small{font-size:12px;color:#64748b}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:530px;margin:12px 0}td,th{border:1px solid #dce4ee;padding:8px;text-align:center;font-size:13px}th{background:#edf3fa}
+@media(max-width:600px){body{padding:9px}.card{padding:14px}.fields{grid-template-columns:repeat(2,minmax(90px,1fr))}canvas{height:280px}h1{font-size:21px}}
+@media print{body{background:#fff}.card{box-shadow:none;break-inside:avoid}button{display:none}}
+</style></head>
+<body><main>
+<header><h1>Aplicație interactivă – Aluminiul și compușii săi</h1>
+<p>Introduceți rezultatele observate la cele trei experimente din fișa de lucru. Graficele se construiesc automat pe baza valorilor introduse.</p></header>
+
+<section class="card">
+<h2>Experimentul 1 – Hidroxidul de aluminiu, Al(OH)₃</h2>
+<p class="desc">Se urmărește modificarea indicelui vizual al precipitatului la adăugarea HCl și NaOH. Axa X: numărul de picături. Axa Y: indicele vizual (0–5).</p>
+<div class="rowtitle">Proba + HCl</div><div class="fields" id="e1h"></div>
+<div class="rowtitle">Proba + NaOH</div><div class="fields" id="e1n"></div>
+<div class="legend"><span><i class="dot" style="background:#2563eb"></i>HCl</span><span><i class="dot" style="background:#e07822"></i>NaOH</span></div>
+<canvas id="chart1"></canvas>
+<p class="note">Scală: 0 = precipitat absent; 1 = foarte puțin; 2 = puțin; 3 = moderat; 4 = mult; 5 = foarte mult.</p>
+</section>
+
+<section class="card">
+<h2>Experimentul 2 – Sulfatul de aluminiu, Al₂(SO₄)₃</h2>
+<p class="desc">Se compară limpezimea apei după adăugarea unor volume diferite de soluție. Axa X: volumul soluției (mL). Axa Y: indicele de limpezire (0–5).</p>
+<div class="fields" id="e2"></div>
+<div class="legend"><span><i class="dot" style="background:#16845b"></i>Indice de limpezire</span></div>
+<canvas id="chart2"></canvas>
+<p class="note">Scală: 0 = foarte tulbure; 1 = tulbure; 2 = parțial limpezită; 3 = destul de limpede; 4 = limpede; 5 = foarte limpede. Volumul apei este 50 mL, iar timpul de repaus 5 minute în fiecare probă.</p>
+</section>
+
+<section class="card">
+<h2>Experimentul 3 – Oxidul de aluminiu, Al₂O₃</h2>
+<p class="desc">Se compară aspectul solidului rămas în trei soluții HCl: A – 0,10 M; B – 0,25 M; C – 0,50 M. Introduceți indicele vizual la fiecare timp de observație.</p>
+<div class="tablewrap"><table><thead><tr><th>Timp</th><th>A: 0,10 M</th><th>B: 0,25 M</th><th>C: 0,50 M</th></tr></thead><tbody id="e3table"></tbody></table></div>
+<label for="timeChoice">Alegeți momentul pentru graficul concentrație–indice:</label>
+<select id="timeChoice"><option value="0">0 minute</option><option value="1">3 minute</option><option value="2">6 minute</option><option value="3" selected>9 minute</option></select>
+<div class="legend"><span><i class="dot" style="background:#2563eb"></i>Indicele solidului rămas</span></div>
+<canvas id="chart3"></canvas>
+<p class="note">Graficul 3 respectă fișa: axa X = concentrația HCl (0,10; 0,25; 0,50 mol/L), axa Y = indicele vizual al solidului rămas (0–5), la același moment de observație. Indicele mai mic înseamnă mai puțin solid vizibil. Nu este o măsurare directă a masei dizolvate.</p>
+</section>
+
+<div class="actions"><button onclick="window.print()">Printează aplicația și graficele</button><button class="light" onclick="resetAll()">Șterge toate valorile</button></div>
+<p class="small">Valorile trebuie să provină din observațiile reale ale elevilor. Dacă nu se observă diferențe, introduceți aceleași valori pentru probe; nu completați date presupuse.</p>
+</main>
+<script>
+const xDrops=['0','5','10','15'],xVol=['0,0','0,5','1,0','1,5'],times=['0','3','6','9'];
+const data={h:Array(4).fill(''),n:Array(4).fill(''),e2:Array(4).fill(''),e3:Array.from({length:4},()=>['','',''])};
+function addInputs(id,key,labels,max=5){
+ const root=document.getElementById(id);
+ labels.forEach((lab,i)=>{const d=document.createElement('div'),l=document.createElement('label'),inp=document.createElement('input');
+ l.textContent=lab;inp.type='number';inp.min=0;inp.max=max;inp.step='1';inp.placeholder='Indice 0–'+max;inp.value=data[key][i];
+ inp.addEventListener('input',()=>{data[key][i]=inp.value;drawAll()});d.append(l,inp);root.append(d)});
+}
+function build(){
+ addInputs('e1h','h',xDrops.map(x=>x+' picături'));
+ addInputs('e1n','n',xDrops.map(x=>x+' picături'));
+ addInputs('e2','e2',xVol.map(x=>x+' mL'));
+ const body=document.getElementById('e3table');
+ times.forEach((t,i)=>{const tr=document.createElement('tr');const td=document.createElement('td');td.textContent=t+' min';tr.append(td);
+ ['A','B','C'].forEach((c,j)=>{const cell=document.createElement('td'),inp=document.createElement('input');inp.type='number';inp.min=0;inp.max=5;inp.step=1;inp.placeholder='0–5';inp.value=data.e3[i][j];inp.style.maxWidth='100px';inp.addEventListener('input',()=>{data.e3[i][j]=inp.value;drawAll()});cell.append(inp);tr.append(cell)});body.append(tr)});
+ document.getElementById('timeChoice').addEventListener('change',drawAll);
+}
+function clean(a,max){return a.map((v,i)=>({x:i,y:v===''?null:Number(v)})).filter(p=>p.y!==null&&Number.isFinite(p.y)&&p.y>=0&&p.y<=max)}
+function chart(id,series,maxY,xlabels,ylabel){
+ const c=document.getElementById(id),ctx=c.getContext('2d'),dpr=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;
+ c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const L=48,R=18,T=22,B=48,pw=w-L-R,ph=h-T-B;
+ ctx.font='12px Arial';ctx.lineWidth=1;ctx.strokeStyle='#e6ebf2';ctx.fillStyle='#526176';
+ for(let y=0;y<=maxY;y++){const py=T+ph-y/maxY*ph;ctx.beginPath();ctx.moveTo(L,py);ctx.lineTo(w-R,py);ctx.stroke();ctx.fillText(y,L-24,py+4)}
+ xlabels.forEach((x,i)=>{const px=L+i/(xlabels.length-1)*pw;ctx.beginPath();ctx.moveTo(px,T);ctx.lineTo(px,T+ph);ctx.stroke();ctx.fillText(x,px-ctx.measureText(x).width/2,h-22)});
+ ctx.fillStyle='#334155';ctx.fillText(ylabel,8,13);ctx.strokeStyle='#64748b';ctx.beginPath();ctx.moveTo(L,T);ctx.lineTo(L,T+ph);ctx.lineTo(w-R,T+ph);ctx.stroke();
+ series.forEach(s=>{const pts=clean(s.values,maxY);ctx.strokeStyle=s.color;ctx.fillStyle=s.color;ctx.lineWidth=2.5;
+ for(let i=1;i<pts.length;i++){if(pts[i].x===pts[i-1].x+1){const a=pts[i-1],b=pts[i],x1=L+a.x/(xlabels.length-1)*pw,y1=T+ph-a.y/maxY*ph,x2=L+b.x/(xlabels.length-1)*pw,y2=T+ph-b.y/maxY*ph;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}}
+ pts.forEach(p=>{const x=L+p.x/(xlabels.length-1)*pw,y=T+ph-p.y/maxY*ph;ctx.beginPath();ctx.arc(x,y,4.5,0,Math.PI*2);ctx.fill()})});
+}
+function drawAll(){
+ chart('chart1',[{values:data.h,color:'#2563eb'},{values:data.n,color:'#e07822'}],5,xDrops,'Indice');
+ chart('chart2',[{values:data.e2,color:'#16845b'}],5,xVol,'Indice');
+ const t=Number(document.getElementById('timeChoice').value);
+ chart('chart3',[{values:data.e3[t],color:'#2563eb'}],5,['0,10','0,25','0,50'],'Solid rămas');
+}
+function resetAll(){
+ data.h.fill('');data.n.fill('');data.e2.fill('');data.e3.forEach(r=>r.fill(''));
+ document.querySelectorAll('input').forEach(i=>i.value='');drawAll();
+}
+build();drawAll();window.addEventListener('resize',drawAll);
+</script></body></html>
